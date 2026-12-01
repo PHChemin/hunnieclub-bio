@@ -1,72 +1,60 @@
 /**
- * Textos da página. Seções leem daqui; layout não carrega texto solto.
- * Identidade e contatos ficam em `src/site.config.ts`.
+ * Textos e links da bio. A página lê daqui; layout não carrega texto solto.
+ * Identidade e SEO ficam em `src/site.config.ts`.
  */
 
-export const nav = [
-  { href: "#servicos", id: "servicos", label: "Serviços" },
-  { href: "#trabalhos", id: "trabalhos", label: "Trabalhos" },
-  { href: "#sobre", id: "sobre", label: "Sobre" },
-  { href: "#contato", id: "contato", label: "Contato" },
-] as const
-
-export const hero = {
-  kicker: "Subtítulo / cidade",
-  headline: "Headline do cliente aqui.",
-  support: "Frase de apoio em uma ou duas linhas. Troque pelos textos do brief.",
-  typing: ["serviço principal", "segundo diferencial", "chamada para contato"],
+export const bio = {
+  /** Rótulo do topo do cartão, no tom das embalagens da marca. */
+  kicker: "Exclusive for hunnies",
+  tagline: "Colecionáveis de kpop feitos com carinho.",
+  /** Chamada acima do botão da loja, em dois trechos que quebram juntos no celular. */
+  shipping: ["📦 Enviamos para todo o Brasil.", "Compre aqui ⤵️"],
+  linksTitle: "Links da The Hunnie Club",
+  signoff: "Thank you for being part of the club",
 } as const
 
-export const services = {
-  eyebrow: "Serviços",
-  title: "O que entra no primeiro scroll depois do hero.",
-  intro: "Um bloco por assunto. Troque os textos e, se fizer sentido, um efeito do bank.",
-  items: [
-    {
-      title: "Serviço principal",
-      text: "Uma frase sobre o que o cliente entrega e para quem.",
-    },
-    {
-      title: "Segundo diferencial",
-      text: "O que muda na prática quando a pessoa escolhe esta marca.",
-    },
-    {
-      title: "Como começar",
-      text: "O próximo passo é uma conversa — sem formulário neste stack.",
-    },
-  ],
-} as const
+/** Ícone ou logo que vai no adesivo à esquerda do botão. */
+export type LinkMark = "shopee" | "hunnieclub" | "hunniebox" | "tiktok" | "parcerias"
 
-export const works = {
-  eyebrow: "Trabalhos",
-  title: "Portfólio em carrossel.",
-  intro:
-    "Cada slide aceita qualquer conteúdo: foto, vídeo ou card. As setas do teclado também navegam.",
-  cta: "Quero um projeto assim",
-  items: [
-    { title: "Projeto um", tag: "Identidade" },
-    { title: "Projeto dois", tag: "Site" },
-    { title: "Projeto três", tag: "Campanha" },
-    { title: "Projeto quatro", tag: "Fotografia" },
-    { title: "Projeto cinco", tag: "Evento" },
-  ],
-} as const
+export type BioLink = {
+  label: string
+  detail: string
+  href: string
+  mark: LinkMark
+}
 
-export const about = {
-  eyebrow: "Sobre",
-  title: "Números que o cliente quer mostrar.",
-  intro: "O ticker espera entrar na tela. O locale padrão é pt-BR.",
-  stats: [
-    { value: 12, label: "anos de ofício" },
-    { value: 80, label: "projetos entregues" },
-    { value: 4, label: "cidades atendidas" },
-  ],
-} as const
+/** Link principal: a loja. Fica no topo e em destaque. */
+export const shopLink: BioLink = {
+  label: "Comprar na Shopee",
+  detail: "Loja oficial The Hunnie Club",
+  href: "https://br.shp.ee/DpMABodN",
+  mark: "shopee",
+}
 
-export const contact = {
-  eyebrow: "Contato",
-  title: "A conversa continua no WhatsApp.",
-  intro: "Pages é estático: o botão é um link, não um formulário.",
-  instagramHandle: "@SEU_USUARIO",
-  portfolioLabel: "portfólio completo",
-} as const
+/** Demais links, na ordem de exibição. */
+export const links: BioLink[] = [
+  {
+    label: "Instagram",
+    detail: "@thehunnieclub_",
+    href: "https://instagram.com/thehunnieclub_",
+    mark: "hunnieclub",
+  },
+  {
+    label: "HunnieBox",
+    detail: "@thehunniebox_",
+    href: "https://instagram.com/thehunniebox_",
+    mark: "hunniebox",
+  },
+  {
+    label: "TikTok",
+    detail: "@thehunnieclub",
+    href: "https://www.tiktok.com/@thehunnieclub",
+    mark: "tiktok",
+  },
+  {
+    label: "Programa de Parcerias",
+    detail: "Inscrições pelo formulário",
+    href: "https://forms.gle/RzVdEaCnK4p7cHix8",
+    mark: "parcerias",
+  },
+]

@@ -2,20 +2,20 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Paleta clara da marca: impede o modo escuro automático do navegador de inverter as cores. -->
+    <meta name="color-scheme" content="light only" />
     <!-- Title, description, canonical, Open Graph e JSON-LD: gerados de src/site.config.ts -->
     <!--seo-head-->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Favicon: selo metálico em recorte redondo, sem fundo (como o avatar do Instagram). -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/brand/selo-metalico.webp" as="image" type="image/webp" fetchpriority="high" />
     <script>
       document.documentElement.classList.add("js")
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="root"><!--app-html--></div>

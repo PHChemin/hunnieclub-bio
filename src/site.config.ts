@@ -15,6 +15,7 @@ export type SchemaType =
   | "Person"
   | "Organization"
   | "Store"
+  | "OnlineStore"
   | "Restaurant"
   | "BeautySalon"
   | "HairSalon"
@@ -50,14 +51,17 @@ export type SiteConfig = {
   themeColor: string
   /** Caminho em `public/` — PNG ou JPG 1200×630. */
   ogImage: string
+  /** Caminho em `public/` do logo quadrado (JSON-LD `logo`). */
+  logo?: string
   ogImageAlt: string
   /** Tipo schema.org mais específico que descreve o negócio. Ver a skill `seo`. */
   schemaType: SchemaType
+  /** Contato direto. Marca que atende só por redes deixa os campos de fora. */
   contact: {
     /** DDI + DDD + número, só dígitos. */
-    whatsapp: string
-    whatsappMessage: string
-    email: string
+    whatsapp?: string
+    whatsappMessage?: string
+    email?: string
     phone?: string
   }
   /** Perfis oficiais (viram `sameAs` no JSON-LD). */
@@ -67,6 +71,8 @@ export type SiteConfig = {
     linkedin?: string
     youtube?: string
     tiktok?: string
+    pinterest?: string
+    shopee?: string
     googleBusiness?: string
   }
   /** Endereço físico. Deixe `undefined` para negócio só online. */
@@ -89,32 +95,25 @@ export type SiteConfig = {
 }
 
 export const site: SiteConfig = {
-  name: "Nome da Marca",
-  url: "https://www.cliente.com.br/",
-  title: "Nome da Marca · Serviço principal em Cidade",
+  name: "The Hunnie Club",
+  url: "https://thehunnieclub.com.br/",
+  title: "The Hunnie Club · Colecionáveis de K-pop e photocards",
   description:
-    "Serviço principal para quem precisa de resultado X em Cidade. Atendimento próximo, sem burocracia: chame no WhatsApp e tire suas dúvidas.",
+    "Colecionáveis de K-pop feitos com carinho: photocards e itens exclusivos para Hunnies. Enviamos para todo o Brasil — compre na nossa loja da Shopee.",
   lang: "pt-BR",
   locale: "pt_BR",
-  themeColor: "#12141a",
+  themeColor: "#F2E5F9",
   ogImage: "/og-image.png",
-  ogImageAlt: "Nome da Marca — serviço principal em Cidade",
-  schemaType: "ProfessionalService",
-  contact: {
-    whatsapp: "5500000000000",
-    whatsappMessage: "Olá! Vim pelo site e gostaria de mais informações.",
-    email: "contato@cliente.com.br",
-  },
+  ogImageAlt: "The Hunnie Club — colecionáveis de K-pop feitos com carinho",
+  logo: "/icon-512.png",
+  schemaType: "OnlineStore",
+  contact: {},
   social: {
-    instagram: "https://www.instagram.com/SEU_USUARIO",
+    instagram: "https://www.instagram.com/thehunnieclub_",
+    tiktok: "https://www.tiktok.com/@thehunnieclub",
+    shopee: "https://shopee.com.br/thehunnieclub",
   },
-  areaServed: ["Cidade"],
+  areaServed: ["Brasil"],
+  knowsAbout: ["K-pop", "photocards", "colecionáveis de K-pop"],
   allowAiCrawlers: true,
 }
-
-export const links = {
-  whatsapp: `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`,
-  email: `mailto:${site.contact.email}`,
-  instagram: site.social.instagram ?? "",
-  portfolio: "https://example.com",
-} as const
