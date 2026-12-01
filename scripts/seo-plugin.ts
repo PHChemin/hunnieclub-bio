@@ -37,8 +37,9 @@ function jsonLd(site: SiteConfig) {
     url: site.url,
     description: site.description,
     image: absolute(site, site.ogImage),
+    logo: site.logo && absolute(site, site.logo),
     email: site.contact.email,
-    telephone: site.contact.phone ?? `+${site.contact.whatsapp}`,
+    telephone: site.contact.phone ?? (site.contact.whatsapp && `+${site.contact.whatsapp}`),
     sameAs: sameAs.length ? sameAs : undefined,
     knowsAbout: site.knowsAbout,
   }
@@ -76,7 +77,10 @@ function jsonLd(site: SiteConfig) {
   return JSON.stringify(graph, null, 2).replace(/</g, "\\u003c")
 }
 
-function headTags(site: SiteConfig) {
+/** Opções do build. `noindex`: publicação de preview, fora dos buscadores. */
+export type SeoOptions = { noindex?: boolean }
+
+function headTags(site: SiteConfig, options: SeoOptions) {
   const image = absolute(site, site.ogImage)
   const meta = (attr: "name" | "property", key: string, content: string) =>
     `<meta ${attr}="${key}" content="${escapeAttr(content)}" />`
@@ -86,7 +90,7 @@ function headTags(site: SiteConfig) {
     meta("name", "description", site.description),
     `<link rel="canonical" href="${site.url}" />`,
     meta("name", "theme-color", site.themeColor),
-    meta("name", "robots", "index, follow, max-image-preview:large"),
+    meta("name", "robots", options.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"),
     meta("property", "og:type", "website"),
     meta("property", "og:locale", site.locale),
     meta("property", "og:site_name", site.name),
@@ -105,7 +109,10 @@ function headTags(site: SiteConfig) {
   ].join("\n    ")
 }
 
-function robots(site: SiteConfig) {
+function robots(site: SiteConfig, options: SeoOptions) {
+  // Preview: o bloqueio é a meta `noindex`. O robots.txt fica aberto para o Google
+  // conseguir ler essa meta e para os robôs de prévia de link (WhatsApp, Instagram).
+  if (options.noindex) return "User-agent: *\nAllow: /\n"
   const blocks = ["User-agent: *", "Allow: /", ""]
   for (const bot of AI_CRAWLERS) {
     blocks.push(`User-agent: ${bot}`, site.allowAiCrawlers ? "Allow: /" : "Disallow: /", "")
@@ -143,8 +150,9 @@ function warnings(site: SiteConfig, publicDir: string) {
  * SEO a partir de `src/site.config.ts`:
  * - troca `<!--seo-head-->` no index.html por title, metas, OG, Twitter e JSON-LD;
  * - no build, gera `robots.txt` e `sitemap.xml` e avisa sobre placeholders.
+ * Com `noindex` (preview), a meta robots tira a página dos buscadores.
  */
-export function seo(site: SiteConfig): Plugin {
+export function seo(site: SiteConfig, options: SeoOptions = {}): Plugin {
   let publicDir = "public"
   let isSsr = false
 
@@ -156,12 +164,12 @@ export function seo(site: SiteConfig): Plugin {
     },
     transformIndexHtml(html) {
       return html
-        .replace("<!--seo-head-->", headTags(site))
+        .replace("<!--seo-head-->", headTags(site, options))
         .replace(/<html lang="[^"]*"/, `<html lang="${site.lang}"`)
     },
     generateBundle() {
       if (isSsr) return
-      this.emitFile({ type: "asset", fileName: "robots.txt", source: robots(site) })
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: robots(site, options) })
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap(site) })
 
       const found = warnings(site, publicDir)
