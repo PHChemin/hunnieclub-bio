@@ -1,20 +1,31 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/raleway";
+@import "./bio.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  /* Identidade: Raleway (corpo). O display da marca é o próprio logotipo, em SVG. */
+  --font-display: "Raleway Variable", system-ui, sans-serif;
+  --font-sans: "Raleway Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 
-  --color-ink: #12141a;
-  --color-ink-muted: #6b7280;
-  --color-paper: #f4f5f7;
-  --color-brand: #0f6b5c;
-  --color-brand-hover: #0c5649;
-  --color-surface: #ffffff;
+  /* Paleta do manual de marca */
+  --color-vinho: #cf498e;
+  --color-rosa: #f6a4bb;
+  --color-lilas-claro: #f2e5f9;
+  --color-azul: #bddcff;
+  --color-lilas: #cc81ff;
+  --color-cinza: #d9d9d9;
+
+  /* Apoio, derivados do vinho para texto e botão com contraste AA */
+  --color-tinta: #3d1433;
+  --color-tinta-suave: #7a3566;
+  --color-vinho-fundo: #b23c78;
+  --color-vinho-noite: #8e2a5d;
+  --color-perola: #fbf6fd;
 
   /* Movimento — curvas viram utilities (`ease-out-soft`…). Ver skill `motion`. */
   --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -115,40 +126,39 @@
   }
 }
 
-/* Demo dark theme — replace tokens per client in docs/UI_GUIDANCE.md */
 :root {
-  --background: #12141a;
-  --foreground: #f4f5f7;
-  --card: #1a1d26;
-  --card-foreground: #f4f5f7;
-  --popover: #1a1d26;
-  --popover-foreground: #f4f5f7;
-  --primary: #0f6b5c;
+  --background: #f2e5f9;
+  --foreground: #3d1433;
+  --card: #fbf6fd;
+  --card-foreground: #3d1433;
+  --popover: #fbf6fd;
+  --popover-foreground: #3d1433;
+  --primary: #b23c78;
   --primary-foreground: #ffffff;
-  --secondary: #24302c;
-  --secondary-foreground: #f4f5f7;
-  --muted: #22262f;
-  --muted-foreground: #9ca3af;
-  --accent: #24302c;
-  --accent-foreground: #f4f5f7;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(244 245 247 / 14%);
-  --input: rgb(244 245 247 / 12%);
-  --ring: #0f6b5c;
-  --chart-1: #0f6b5c;
-  --chart-2: #24302c;
-  --chart-3: #9ca3af;
-  --chart-4: #f4f5f7;
-  --chart-5: #ffffff;
-  --radius: 0.625rem;
+  --secondary: #bddcff;
+  --secondary-foreground: #3d1433;
+  --muted: #f2e5f9;
+  --muted-foreground: #7a3566;
+  --accent: #f6a4bb;
+  --accent-foreground: #3d1433;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgb(204 129 255 / 45%);
+  --input: rgb(204 129 255 / 45%);
+  --ring: #8e2a5d;
+  --chart-1: #cf498e;
+  --chart-2: #cc81ff;
+  --chart-3: #bddcff;
+  --chart-4: #f6a4bb;
+  --chart-5: #d9d9d9;
+  --radius: 1rem;
 
-  /* Durações — feedback < transição < entrada < cena. Ajuste o ritmo ao conceito. */
+  /* Durações — feedback < transição < entrada < cena. Ritmo de brilho: rápido no toque, lento no fundo. */
   --duration-instant: 120ms;
   --duration-fast: 200ms;
   --duration-base: 320ms;
   --duration-slow: 600ms;
-  --duration-scene: 1200ms;
-  --stagger: 80ms;
+  --duration-scene: 1100ms;
+  --stagger: 70ms;
 }
 
 @layer base {

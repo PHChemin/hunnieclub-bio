@@ -1,6 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { MotionConfig } from 'motion/react'
 import App from './App'
 import './styles/main.css'
 
@@ -9,9 +8,7 @@ if (!root) throw new Error('Root element not found')
 
 const app = (
   <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <App />
-    </MotionConfig>
+    <App />
   </StrictMode>
 )
 

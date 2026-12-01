@@ -89,12 +89,13 @@ npx shadcn@latest add @animate-ui/components-radix-<nome>
 
 ## Site (`site/`)
 
-Peças que se repetem entre seções. As seções do demo (`src/sections/`) usam todas.
+Peças que se repetem entre seções.
 
 | Component | File | Notes |
 | --- | --- | --- |
+| LinkCard | `link-card.tsx` | Botão da bio: adesivo com a marca de destino, rótulo, detalhe e seta; variante `shop` |
+| ShopeeIcon, TikTokIcon, InstagramIcon, SparkleIcon | `link-icons.tsx` | Marcas do Simple Icons (CC0) e a estrela de quatro pontas do logotipo |
 | SiteHeader | `site-header.tsx` | Âncoras, seção ativa, esconde ao rolar, menu no Sheet |
-| WhatsAppCta | `whatsapp-cta.tsx` | Link real para `wa.me` (de `site.config.ts`); `pulse` dá 3 pulsos de anel |
 | SectionHeading | `section-heading.tsx` | Eyebrow, título e frase |
 | Reveal | `reveal.tsx` | Entrada no scroll, sem blur; `index` faz o stagger; visível sem JS |
 
@@ -103,6 +104,10 @@ Peças que se repetem entre seções. As seções do demo (`src/sections/`) usam
 | Component | File |
 | --- | --- |
 | ClickEffects | `click-effects.tsx` |
+| StarField | `star-field.tsx` — fundo com estrelas cromadas, brilhos e texto vertical da marca |
+| HoloCard | `holo-card.tsx` — inclinação 3D do photocard e película holográfica seguindo o ponteiro |
+| WaxSeal | `wax-seal.tsx` — lacre metálico que carimba o cartão (momento assinatura) |
+| CardStickers | `card-stickers.tsx` — estrelas cromadas coladas nas bordas do cartão |
 
 `ClickEffects` desenha em um canvas fixo sobre a página e só anima enquanto há partículas. Variantes:
 

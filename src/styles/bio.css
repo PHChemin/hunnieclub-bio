@@ -1,0 +1,661 @@
+/*
+ * Bio da The Hunnie Club: photocard do clube selado com o lacre metálico.
+ * Animações só em transform/opacity (e propriedades individuais translate/scale/rotate).
+ * Conteúdo visível sem JS; reduced motion tratado em cada bloco.
+ */
+
+html,
+body {
+  background-color: var(--background);
+  overflow-x: clip;
+}
+
+/* Safari < 16 não tem `clip`: os adesivos do cartão criariam rolagem lateral. */
+@supports not (overflow: clip) {
+  .overflow-x-clip {
+    overflow-x: hidden;
+  }
+}
+
+/* ───────────── Fundo: campos de cor + estrelas ───────────── */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+  background:
+    radial-gradient(60vmax 50vmax at 0% 0%, rgb(189 220 255 / 0.85), transparent 62%),
+    radial-gradient(55vmax 45vmax at 100% 100%, rgb(246 164 187 / 0.6), transparent 62%),
+    radial-gradient(40vmax 30vmax at 100% 0%, rgb(204 129 255 / 0.22), transparent 70%),
+    var(--color-lilas-claro);
+}
+
+/* Cada estrela: posição e profundidade por custom property. O `translate` acompanha
+   o ponteiro (parallax); a keyframe usa `transform`, sem disputar a mesma propriedade. */
+.star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  aspect-ratio: 1;
+  translate: calc(var(--px, 0) * var(--d, 10) * 1px) calc(var(--py, 0) * var(--d, 10) * 1px);
+  transition: translate 900ms var(--ease-out-soft);
+}
+
+.star > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.star-chrome > img {
+  rotate: var(--r, 0deg);
+  filter: drop-shadow(0 10px 14px rgb(61 20 51 / 0.16));
+  animation: star-float var(--dur, 11s) var(--ease-in-out-soft) var(--delay, 0s) infinite alternate;
+}
+
+.star-spark > svg {
+  color: var(--c, var(--color-vinho));
+  animation: star-twinkle var(--dur, 4s) var(--ease-in-out-soft) var(--delay, 0s) infinite alternate;
+}
+
+@keyframes star-float {
+  from {
+    transform: translateY(-8px) rotate(-7deg);
+  }
+  to {
+    transform: translateY(10px) rotate(9deg);
+  }
+}
+
+@keyframes star-twinkle {
+  from {
+    transform: scale(0.55) rotate(-12deg);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(1) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+/* Texto vertical das laterais (só em tela larga), devagar. */
+.side-type {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: none;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  font-size: clamp(3.5rem, 5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: rgb(207 73 142 / 0.1);
+}
+
+.side-type--left {
+  left: 1.25rem;
+  rotate: 180deg;
+}
+
+.side-type--right {
+  right: 1.25rem;
+}
+
+.side-track {
+  animation: side-scroll 90s linear infinite;
+}
+
+@keyframes side-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .side-type {
+    display: block;
+  }
+}
+
+/* ───────────── Photocard ───────────── */
+
+.photocard {
+  perspective: 1400px;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 2rem;
+  background:
+    linear-gradient(165deg, #ffffff 0%, var(--color-perola) 38%, #f5ebfb 100%);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 0 0 1px rgb(204 129 255 / 0.35),
+    0 30px 60px -28px rgb(61 20 51 / 0.38),
+    0 12px 24px -16px rgb(142 42 93 / 0.25);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease-out-soft);
+  animation:
+    card-in 700ms var(--ease-out-soft) both,
+    card-press 360ms var(--ease-out-soft) 860ms;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+/* O cartão "sente" o lacre batendo. */
+@keyframes card-press {
+  40% {
+    scale: 0.985;
+  }
+}
+
+/* Moldura interna com cantos recortados, como nos photocards da marca. */
+.card-frame {
+  --r: 18px;
+  --w: 1.5px;
+  --c: rgb(204 129 255 / 0.55);
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top center / calc(100% - 2 * var(--r)) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom center / calc(100% - 2 * var(--r)) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) left center / var(--w) calc(100% - 2 * var(--r)) no-repeat,
+    linear-gradient(var(--c), var(--c)) right center / var(--w) calc(100% - 2 * var(--r)) no-repeat,
+    radial-gradient(circle at 0 0, transparent calc(var(--r) - var(--w)), var(--c) calc(var(--r) - var(--w)), var(--c) var(--r), transparent var(--r)) top left / var(--r) var(--r) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--r) - var(--w)), var(--c) calc(var(--r) - var(--w)), var(--c) var(--r), transparent var(--r)) top right / var(--r) var(--r) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--r) - var(--w)), var(--c) calc(var(--r) - var(--w)), var(--c) var(--r), transparent var(--r)) bottom left / var(--r) var(--r) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--r) - var(--w)), var(--c) calc(var(--r) - var(--w)), var(--c) var(--r), transparent var(--r)) bottom right / var(--r) var(--r) no-repeat;
+}
+
+/* Película holográfica: faixas pastel que deslizam com o ponteiro (ou uma vez, no toque). */
+.card-holo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.card-holo::before {
+  content: "";
+  position: absolute;
+  inset: -20% -80%;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0%,
+    rgb(189 220 255 / 0.55) 8%,
+    rgb(246 164 187 / 0.45) 14%,
+    rgb(204 129 255 / 0.35) 20%,
+    transparent 28%,
+    transparent 40%
+  );
+  opacity: 0.55;
+  transform: translateX(calc((var(--mx, 0.5) - 0.5) * -30%));
+  transition: transform 700ms var(--ease-out-soft);
+}
+
+/* Termina na posição de repouso (translateX(0)) para não saltar no fim;
+   `backwards` segura o início durante o atraso. */
+@media (hover: none), (pointer: coarse) {
+  .card-holo::before {
+    animation: holo-sweep 2600ms var(--ease-in-out-soft) 1300ms backwards;
+  }
+}
+
+@keyframes holo-sweep {
+  from {
+    transform: translateX(24%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Adesivos cromados nas bordas do cartão: saem do plano quando ele inclina. */
+.card-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.card-sticker {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translateZ(40px);
+  animation: rise var(--duration-slow) var(--ease-out-soft) 1100ms both;
+}
+
+.card-sticker > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Entrada do conteúdo em cascata (CSS: não espera hidratação). */
+.rise {
+  animation: rise var(--duration-slow) var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger) + 520ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* ───────────── Lacre metálico (momento assinatura) ───────────── */
+
+.seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--seal-size, 168px);
+  aspect-ratio: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seal-stamp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: seal-stamp 1000ms var(--t0, 250ms) both;
+}
+
+.seal-float {
+  width: 100%;
+  height: 100%;
+  animation: seal-float 7s var(--ease-in-out-soft) 1400ms infinite alternate;
+}
+
+.seal-img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 16px rgb(61 20 51 / 0.28));
+}
+
+/* Brilho cromado que atravessa o lacre, recortado pela própria silhueta. */
+.seal-glint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.seal-glint::before {
+  content: "";
+  position: absolute;
+  inset: -10% -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.85) 48%,
+    rgb(189 220 255 / 0.6) 52%,
+    transparent 60%
+  );
+  transform: translateX(-70%);
+  animation: seal-glint 6s var(--ease-in-out-soft) 1600ms infinite;
+}
+
+@keyframes seal-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.6) rotate(-18deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.4);
+  }
+  35% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(0) scale(0.88) rotate(4deg);
+    animation-timing-function: var(--ease-out-soft);
+  }
+  80% {
+    transform: scale(1.05) rotate(-1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes seal-float {
+  from {
+    transform: translateY(-4px) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(6px) rotate(2.5deg);
+  }
+}
+
+@keyframes seal-glint {
+  0% {
+    transform: translateX(-70%);
+  }
+  28%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+
+/* Onda de choque e faíscas no instante em que o lacre bate. */
+.seal-ring,
+.seal-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.seal-ring {
+  border-radius: 50%;
+  border: 2px solid var(--color-lilas);
+  opacity: 0;
+  animation: seal-ring 900ms var(--ease-out-soft) calc(var(--t0, 250ms) + 610ms) both;
+}
+
+/* 0% invisível: com fill-mode both o primeiro quadro vale durante o atraso. */
+@keyframes seal-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  1% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.seal-burst > i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sz, 16px);
+  height: var(--sz, 16px);
+  margin: calc(var(--sz, 16px) / -2);
+  color: var(--c, var(--color-vinho));
+  rotate: var(--a);
+  opacity: 0;
+  animation: seal-spark 950ms var(--ease-out-soft) calc(var(--t0, 250ms) + 610ms) both;
+}
+
+.seal-burst > i > svg {
+  width: 100%;
+  height: 100%;
+  rotate: calc(var(--a) * -1);
+}
+
+@keyframes seal-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--dist, 120px) * -1)) scale(1);
+  }
+}
+
+/* ───────────── Botões com adesivo ─────────────
+ * Hover como a luz pegando numa película holográfica: o brilho acende devagar e
+ * desliza, a borda vira holograma, o botão sobe um pouco, o adesivo inclina e
+ * uma estrela da marca aparece ao lado dele. Ritmo calmo, sem mola.
+ *
+ * Só opacity e transform (translate/scale/rotate) transitam: rolando a página,
+ * os botões passam sob o cursor e disparam o hover; qualquer transição que
+ * repinte (cor, sombra) trava o scroll. Cor e seta cheia são camadas por cima.
+ */
+
+.link-card {
+  --hover-in: 520ms;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: translate var(--hover-in) var(--ease-out-soft);
+}
+
+.link-tint {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #ffffff;
+  opacity: 0;
+  transition: opacity var(--hover-in) var(--ease-out-soft);
+}
+
+.link-card--shop .link-tint {
+  background: var(--color-vinho-noite);
+}
+
+/* Durante o scroll o hover fica suspenso (classe posta por `useScrollingClass`). */
+.is-scrolling .link-card {
+  pointer-events: none;
+}
+
+/* Película: faixas pastel que acendem e deslizam lentamente. */
+.link-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40%;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0%,
+    rgb(189 220 255 / 0.5) 7%,
+    rgb(246 164 187 / 0.38) 13%,
+    rgb(204 129 255 / 0.28) 19%,
+    transparent 26%,
+    transparent 34%
+  );
+  opacity: 0;
+  transform: translateX(-10%);
+  transition:
+    opacity var(--hover-in) var(--ease-out-soft),
+    transform 1800ms var(--ease-out-soft);
+}
+
+.link-card--shop::before {
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.16) 7%,
+    rgb(189 220 255 / 0.16) 13%,
+    transparent 22%,
+    transparent 34%
+  );
+}
+
+/* Borda holográfica: anel em gradiente recortado por máscara, aparece no hover. */
+.link-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(120deg, var(--color-azul), var(--color-lilas), var(--color-rosa), var(--color-vinho), var(--color-azul));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--hover-in) var(--ease-out-soft);
+}
+
+.link-card--shop::after {
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.85), var(--color-azul), var(--color-rosa), rgb(255 255 255 / 0.85));
+}
+
+.link-card:hover,
+.link-card:focus-visible {
+  translate: 0 -3px;
+}
+
+.link-card:hover .link-tint,
+.link-card:focus-visible .link-tint {
+  opacity: 1;
+}
+
+.link-card:hover::before,
+.link-card:focus-visible::before {
+  opacity: 1;
+  transform: translateX(10%);
+}
+
+.link-card:hover::after,
+.link-card:focus-visible::after {
+  opacity: 1;
+}
+
+.link-card:active {
+  translate: 0 -1px;
+  transition-duration: var(--duration-instant);
+}
+
+.link-sticker {
+  transition:
+    rotate 600ms var(--ease-out-soft),
+    scale 600ms var(--ease-out-soft);
+}
+
+.link-card:hover .link-sticker,
+.link-card:focus-visible .link-sticker {
+  rotate: -8deg;
+  scale: 1.06;
+}
+
+/* Estrela de quatro pontas que surge no canto do adesivo. */
+.link-spark {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  scale: 0.2;
+  rotate: -45deg;
+  transition:
+    opacity 360ms var(--ease-out-soft),
+    scale 600ms var(--ease-out-soft),
+    rotate 600ms var(--ease-out-soft);
+}
+
+.link-card:hover .link-spark,
+.link-card:focus-visible .link-spark {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+  transition-delay: 120ms;
+}
+
+.link-arrow {
+  transition: translate 600ms var(--ease-out-soft);
+}
+
+.link-arrow-fill {
+  opacity: 0;
+  transition: opacity var(--hover-in) var(--ease-out-soft);
+}
+
+.link-card:hover .link-arrow,
+.link-card:focus-visible .link-arrow {
+  translate: 2px -2px;
+}
+
+.link-card:hover .link-arrow-fill,
+.link-card:focus-visible .link-arrow-fill {
+  opacity: 1;
+}
+
+/* ───────────── Reduced motion ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    translate: none;
+    transition: none;
+  }
+
+  .star-chrome > img,
+  .star-spark > svg,
+  .side-track,
+  .seal-float,
+  .seal-glint::before,
+  .card-holo::before {
+    animation: none;
+  }
+
+  .card {
+    transform: none;
+    animation: fade-in var(--duration-base) ease both;
+  }
+
+  .seal-stamp,
+  .card-sticker,
+  .rise {
+    animation: fade-in var(--duration-base) ease both;
+  }
+
+  .seal-ring,
+  .seal-burst {
+    display: none;
+  }
+
+  /* Sem deslocamento: só cor e brilho acendem. */
+  .link-card,
+  .link-card:hover,
+  .link-card:focus-visible {
+    translate: none;
+  }
+
+  .link-card::before,
+  .link-card:hover::before,
+  .link-card:focus-visible::before {
+    transform: none;
+  }
+
+  .link-sticker,
+  .link-card:hover .link-sticker,
+  .link-card:focus-visible .link-sticker {
+    rotate: none;
+    scale: none;
+  }
+
+  .link-card:hover .link-arrow,
+  .link-card:focus-visible .link-arrow {
+    translate: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

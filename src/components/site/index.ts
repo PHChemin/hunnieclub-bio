@@ -1,4 +1,5 @@
+export { LinkCard } from "./link-card"
+export { InstagramIcon, ShopeeIcon, SparkleIcon, TikTokIcon } from "./link-icons"
 export { Reveal } from "./reveal"
 export { SectionHeading } from "./section-heading"
 export { SiteHeader, type SiteNavItem } from "./site-header"
-export { WhatsAppCta, WhatsAppIcon } from "./whatsapp-cta"
