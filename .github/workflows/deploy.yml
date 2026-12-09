@@ -32,14 +32,10 @@ jobs:
 
       - name: Build
         run: npm run build
-        # Preview para aprovação da cliente: URL de preview e fora dos buscadores.
-        # No domínio final, remova SITE_URL e SITE_NOINDEX (vale o url de src/site.config.ts)
-        # e troque o custom domain em Settings → Pages.
-        env:
-          SITE_URL: https://preview.phcdev.com.br/
-          SITE_NOINDEX: "true"
-          # Para project page sem domínio próprio (user.github.io/repo):
-          # VITE_BASE_PATH: /hunnieclub-bio/
+        # URL, canonical e sitemap vêm de `url` em src/site.config.ts.
+        # Para project page sem domínio próprio (user.github.io/repo), defina VITE_BASE_PATH.
+        # env:
+        #   VITE_BASE_PATH: /hunnieclub-bio/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
