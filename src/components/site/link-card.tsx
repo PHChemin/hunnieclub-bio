@@ -1,11 +1,11 @@
-import { ArrowUpRight, Package } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import type { BioLink, LinkMark } from "@/content"
 import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
-import { InstagramIcon, ShopeeIcon, SparkleIcon, TikTokIcon } from "./link-icons"
+import { ShopeeIcon, SparkleIcon, TikTokIcon } from "./link-icons"
 
 /** Adesivo redondo à esquerda do botão, no formato das capas de destaque da marca. */
 const stickers: Record<LinkMark, { className: string; content: ReactNode }> = {
@@ -28,10 +28,20 @@ const stickers: Record<LinkMark, { className: string; content: ReactNode }> = {
       />
     ),
   },
-  // Logotipo próprio da HunnieBox entra aqui quando o arquivo existir em public/brand/.
+  // Logotipo da HunnieBox com fundo transparente.
   hunniebox: {
-    className: "bg-azul text-tinta",
-    content: <Package className="size-[50%]" strokeWidth={1.75} aria-hidden />,
+    className: "bg-white",
+    content: (
+      <img
+        src={asset("brand/hunniebox-logo.webp")}
+        alt=""
+        width={192}
+        height={192}
+        loading="lazy"
+        decoding="async"
+        className="size-[88%] object-contain"
+      />
+    ),
   },
   tiktok: {
     className: "bg-rosa text-tinta",
@@ -51,11 +61,6 @@ const stickers: Record<LinkMark, { className: string; content: ReactNode }> = {
       />
     ),
   },
-}
-
-/** Rede de origem mostrada ao lado do detalhe, quando o rótulo não diz qual é. */
-const platformHint: Partial<Record<LinkMark, ReactNode>> = {
-  hunniebox: <InstagramIcon className="size-3.5 shrink-0" />,
 }
 
 type LinkCardProps = {
@@ -105,11 +110,10 @@ export function LinkCard({ link, variant = "default", className }: LinkCardProps
         </span>
         <span
           className={cn(
-            "mt-0.5 flex items-center gap-1.5 text-[0.84rem] leading-snug font-medium",
+            "mt-0.5 flex items-center text-[0.84rem] leading-snug font-medium",
             shop ? "text-white/90" : "text-tinta-suave",
           )}
         >
-          {platformHint[link.mark]}
           <span className="truncate">{link.detail}</span>
         </span>
       </span>
